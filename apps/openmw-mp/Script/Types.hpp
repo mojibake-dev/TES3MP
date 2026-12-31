@@ -99,7 +99,7 @@ struct CallbackIdentity
 struct ScriptFunctionPointer : public ScriptIdentity
 {
     void *addr;
-#if (!defined(__clang__) && defined(__GNUC__))
+#if defined(__GNUC__)  // clang defines __GNUC__ too; both take the (void*) cast so the constexpr ctor compiles on clang 16+
     template<typename R, typename... Types>
     constexpr ScriptFunctionPointer(Function<R, Types...> addr) : ScriptIdentity(addr), addr((void*)(addr)) {}
 #else
